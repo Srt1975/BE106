@@ -6,7 +6,7 @@ from .extensions import db
 orders_bp = Blueprint('orders', __name__)
 
 @orders_bp.get('/health')
-@require_auth
+# @require_auth
 def health_check():
     return {'status': 'healthy'}
 
@@ -122,11 +122,11 @@ def update_delivery_order(order_id):
     order = DeliveryOrder.query.get(order_id)
     if not order:
         return {"code": "NOT_FOUND", "message": "Delivery order not found"}, 404
+    if order.user_id != g.current_user_id:
+        return {"code": "NOT_FOUND", "message": "Delivery order not found"}, 404
     data = request.get_json(silent=True)
     if data is None:
         return {"code": "INVALID_JSON", "message": "Invalid JSON body"}, 400
-    if order.user_id != g.current_user_id:
-        return {"code": "NOT_FOUND", "message": "Delivery order not found"}, 404
     restaurant_name = data.get('restaurant_name')
     total_price = data.get('total_price')
     reference_number = data.get('reference_number')

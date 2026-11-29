@@ -6,8 +6,7 @@ class BaseConfig:
     PORT = 5001
     RAW_DATABASE_URL = os.environ.get("DATABASE_URL")
     print("RAW DATABASE_URL repr:", repr(RAW_DATABASE_URL))
-    DATABASE_URL = RAW_DATABASE_URL
-    DATABASE_URL = os.environ.get("DATABASE_URL")
+    DATABASE_URL = RAW_DATABASE_URL 
     SQLALCHEMY_DATABASE_URI = DATABASE_URL if DATABASE_URL else "sqlite:///temp.db"
     JWT_SECRET_KEY = os.environ.get("JWT_SECRET", "default")
     JWT_LIFETIME_SECONDS = int(os.environ.get("JWT_LIFETIME_SECONDS", 3600))
